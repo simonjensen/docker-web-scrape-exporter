@@ -1,18 +1,18 @@
 FROM docker.io/library/node:26-alpine@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3
 
+ENV NODE_ENV=production \
+    URL="" \
+    CSS_SELECTOR="" \
+    PROMETHEUS_METRIC_NAME=""
+
 WORKDIR /app
 
-COPY ./src/ ./
+COPY src/package.json src/package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
 
-RUN npm set progress=false && \
-    npm config set depth 0 && \
-    npm install --omit=dev && \
-    npm audit fix
+COPY src/app.js ./
 
-ENV URL=""
-ENV CSS_SELECTOR=""
-ENV PROMETHEUS_METRIC_NAME=""
-
+USER node
 EXPOSE 3000
 
-CMD [ "npm", "start" ]
+CMD ["node", "app.js"]
