@@ -8,13 +8,15 @@
 
 ## Usage
 
-Start a container in interactive mode and perform installation, audit etc.:
+Start a container in interactive mode to update dependencies and the committed `src/package-lock.json`:
 
 ```sh
-docker run -it --rm --name docker-web-scrape-exporter -v $(pwd)/src:/app -w /app -p 3000:3000 -u $(id -u ${USER}):$(id -g ${USER}) node:25-alpine sh
-npm install --omit=dev
-npm audit fix
+docker run -it --rm --name docker-web-scrape-exporter -v $(pwd)/src:/app -w /app -p 3000:3000 -u $(id -u ${USER}):$(id -g ${USER}) node:26-alpine sh
+npm install
+npm audit
 ```
+
+The image installs dependencies from the lockfile with `npm ci --omit=dev`, so commit `src/package-lock.json` whenever `src/package.json` changes.
 
 
 Start a scraper instance:
@@ -32,4 +34,10 @@ Fetch the scraped results:
 
 ```sh
 curl -X GET http://localhost:3000
+```
+
+On startup the container logs a line such as:
+
+```
+2026-12-16T20:30:00.000Z Server started, listening on [::]:3000 (node v26.15.0, pid 1)
 ```

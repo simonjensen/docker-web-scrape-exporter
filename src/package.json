@@ -2,7 +2,7 @@
   "name": "web-scrape-exporter",
   "version": "1.0.0",
   "description": "Will scrape a webpage and return content matching a CSS selector. Intented to be used with Prometheus.",
-  "author": "Simon Jensen <hello@simon-jense.net>",
+  "author": "Simon Jensen <hello@simon-jensen.net>",
   "private": true,
   "scripts": {
     "start": "node ./app.js"
